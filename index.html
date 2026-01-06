@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机分组软件</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>随机分组软件</h1>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <label for="names">输入待分组人员名单（每行一个人）：</label>
+                <textarea id="names" placeholder="张三&#10;李四&#10;王五&#10;赵六&#10;..."></textarea>
+            </div>
+            
+            <div class="input-group">
+                <label for="groupCount">分组数量（不超过10组）：</label>
+                <input type="number" id="groupCount" min="1" max="10" value="3">
+            </div>
+            
+            <button id="startBtn" class="btn-primary">开始分组</button>
+        </div>
+
+        <div class="wheel-section" style="display: none;">
+            <div class="wheel-layout">
+                <div class="wheel-side">
+                    <div class="wheel-container">
+                        <div class="wheel" id="wheel">
+                            <!-- 转盘分段和人员名字将通过JavaScript动态生成 -->
+                            <div class="wheel-center">
+                                <span id="currentPersonName"></span>
+                            </div>
+                        </div>
+                        <div class="pointer"></div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="nextBtn" class="btn-primary">分配当前人员</button>
+                        <button id="resetBtn" class="btn-secondary">重新开始</button>
+                    </div>
+                </div>
+                
+                <div class="groups-side">
+                    <h3>分组结果展示</h3>
+                    <div class="real-time-groups" id="realTimeGroups"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section" style="display: none;">
+            <h2>最终分组结果</h2>
+            <div class="groups-container" id="groupsContainer"></div>
+            <button id="newGroupBtn" class="btn-primary">开始新的分组</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
